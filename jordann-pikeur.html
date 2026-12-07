@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jordann Pikeur — Dutch Kickboxing for Business Leaders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #080808;
+      --dark:    #111111;
+      --card:    #181818;
+      --border:  #2a2a2a;
+      --red:     #C8102E;
+      --red-dim: #9e0d24;
+      --gold:    #D4A44C;
+      --white:   #f5f5f5;
+      --muted:   #888;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── UTILITY ──────────────────────────────────── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 2rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+      margin-bottom: 1.25rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+    .section-lead {
+      font-size: 1.1rem;
+      color: #bbb;
+      max-width: 56ch;
+      line-height: 1.7;
+    }
+    .divider {
+      width: 48px; height: 3px;
+      background: var(--red);
+      margin: 1.25rem 0 2rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.25rem;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      border: 2px solid var(--red);
+    }
+    .btn-primary:hover { background: var(--red-dim); border-color: var(--red-dim); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+    .btn-outline:hover { background: var(--white); color: var(--black); }
+
+    /* ─── NAV ──────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links {
+      display: flex;
+      gap: 2.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #bbb;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--red);
+      color: #fff;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--red-dim); }
+
+    /* ─── HERO ─────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 64px;
+      background: var(--black);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: 
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(200,16,46,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(200,16,46,0.05) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 5rem 0 4rem;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .hero-eyebrow-line { width: 32px; height: 2px; background: var(--red); }
+    .hero-eyebrow span {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--red);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 10vw, 7.5rem);
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      margin-bottom: 1.5rem;
+      max-width: 14ch;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--red);
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: #aaa;
+      max-width: 50ch;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.75rem;
+      line-height: 1;
+      color: var(--white);
+    }
+    .hero-stat-num span { color: var(--red); }
+    .hero-stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+    .hero-badge {
+      position: absolute;
+      right: 2rem;
+      bottom: 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .hero-badge-ring {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 2px solid var(--red);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      background: rgba(200,16,46,0.08);
+    }
+    .hero-badge-ring strong {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      line-height: 1.1;
+      color: var(--white);
+    }
+    .hero-badge-ring small {
+      font-size: 0.6rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--red);
+      margin-top: 0.3rem;
+    }
+
+    /* ─── CREDENTIALS STRIP ───────────────────────── */
+    #credentials {
+      background: var(--red);
+      padding: 1rem 0;
+    }
+    .cred-strip {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+    }
+    .cred-strip::-webkit-scrollbar { display: none; }
+    .cred-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+    .cred-icon { font-size: 1rem; }
+    .cred-item span {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255,255,255,0.95);
+    }
+    .cred-sep { color: rgba(255,255,255,0.4); font-size: 1.2rem; }
+
+    /* ─── THE PREMISE ──────────────────────────────── */
+    #premise {
+      padding: 7rem 0;
+      background: var(--dark);
+    }
+    .premise-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .premise-quote {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.1;
+      color: var(--white);
+      border-left: 3px solid var(--red);
+      padding-left: 1.75rem;
+    }
+    .premise-quote em {
+      font-style: normal;
+      color: var(--red);
+    }
+    .premise-body p {
+      font-size: 1rem;
+      color: #bbb;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+    .premise-body p:last-child { margin-bottom: 0; }
+
+    /* ─── ABOUT ────────────────────────────────────── */
+    #about {
+      padding: 7rem 0;
+      background: var(--black);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-left {}
+    .about-record {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .record-cell {
+      background: var(--card);
+      padding: 1.5rem 1.25rem;
+    }
+    .record-num {
+      font-family: var(--font-display);
+      font-size: 2.75rem;
+      line-height: 1;
+      color: var(--white);
+    }
+    .record-num span { color: var(--red); }
+    .record-label {
+      font-size: 0.7rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+    .about-right {}
+    .about-titles {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .title-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      border-radius: 2px;
+    }
+    .title-year {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--red);
+      flex-shrink: 0;
+      min-width: 3rem;
+    }
+    .title-info strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .title-info span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .about-gym {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .gym-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+    .gym-info strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .gym-info span {
+      font-size: 0.82rem;
+      color: #999;
+      line-height: 1.6;
+    }
+
+    /* ─── PILLARS ──────────────────────────────────── */
+    #pillars {
+      padding: 7rem 0;
+      background: var(--dark);
+    }
+    .pillars-header {
+      text-align: center;
+      max-width: 56ch;
+      margin: 0 auto 4rem;
+    }
+    .pillars-header .divider { margin: 1.25rem auto 2rem; }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .pillar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2.25rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+    .pillar-card:hover {
+      border-color: var(--red);
+      transform: translateY(-4px);
+    }
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--red);
+    }
+    .pillar-num {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(200,16,46,0.12);
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+    }
+    .pillar-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      color: var(--white);
+      position: relative;
+    }
+    .pillar-body {
+      font-size: 0.9rem;
+      color: #999;
+      line-height: 1.75;
+      position: relative;
+    }
+    .pillar-points {
+      list-style: none;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .pillar-points li {
+      font-size: 0.82rem;
+      color: #888;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .pillar-points li::before {
+      content: '→';
+      color: var(--red);
+      flex-shrink: 0;
+      margin-top: 0.05em;
+    }
+
+    /* ─── DUTCH METHOD ─────────────────────────────── */
+    #method {
+      padding: 6rem 0;
+      background: var(--red);
+      position: relative;
+      overflow: hidden;
+    }
+    #method::before {
+      content: 'DUTCH';
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display);
+      font-size: 18rem;
+      line-height: 1;
+      color: rgba(0,0,0,0.12);
+      pointer-events: none;
+    }
+    .method-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .method-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 1.25rem;
+    }
+    .method-body {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.8;
+    }
+    .method-points {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .method-point {
+      background: rgba(0,0,0,0.2);
+      border-left: 3px solid rgba(255,255,255,0.4);
+      padding: 1.1rem 1.5rem;
+    }
+    .method-point strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+    .method-point span {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+    }
+
+    /* ─── PACKAGES ─────────────────────────────────── */
+    #packages {
+      padding: 7rem 0;
+      background: var(--black);
+    }
+    .packages-header { max-width: 56ch; margin-bottom: 4rem; }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .package-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.25s;
+    }
+    .package-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--red);
+    }
+    .package-card.featured {
+      border-color: var(--red);
+      position: relative;
+    }
+    .package-featured-badge {
+      background: var(--red);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 0.4rem;
+    }
+    .package-header {
+      padding: 2rem 2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .package-tier {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.5rem;
+    }
+    .package-name {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .package-tagline {
+      font-size: 0.82rem;
+      color: #888;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .package-body { padding: 1.75rem 2rem; }
+    .package-desc {
+      font-size: 0.88rem;
+      color: #aaa;
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+    .package-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .package-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+      color: #bbb;
+      line-height: 1.5;
+    }
+    .package-features li::before {
+      content: '✓';
+      color: var(--red);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .package-footer {
+      padding: 1.5rem 2rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .package-ideal {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .package-ideal span { color: #bbb; font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+    /* ─── CTA ──────────────────────────────────────── */
+    #cta {
+      padding: 7rem 0;
+      background: var(--dark);
+      text-align: center;
+    }
+    .cta-inner { max-width: 640px; margin: 0 auto; }
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1;
+      margin-bottom: 1.25rem;
+    }
+    .cta-title em { font-style: normal; color: var(--red); }
+    .cta-body {
+      font-size: 1rem;
+      color: #999;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .cta-note {
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ─── FOOTER ───────────────────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+    }
+    .footer-logo span { color: var(--red); }
+    .footer-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .footer-gym {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: right;
+    }
+    .footer-gym strong { color: #888; }
+
+    /* ─── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .premise-grid,
+      .about-grid,
+      .method-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .pillars-grid,
+      .packages-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-wrap: wrap; gap: 2rem; }
+      .hero-badge { display: none; }
+      .about-record { grid-template-columns: repeat(4, 1fr); }
+      .footer-gym { text-align: left; }
+    }
+    @media (max-width: 600px) {
+      .about-record { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────── -->
+  <nav>
+    <div class="container nav-inner">
+      <div class="nav-logo">JORDANN <span>PIKEUR</span></div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#pillars">The Method</a></li>
+        <li><a href="#packages">Programmes</a></li>
+      </ul>
+      <a href="#cta" class="nav-cta">Book a session</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="container hero-inner">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>Dutch Kickboxing · Amsterdam</span>
+      </div>
+      <h1 class="hero-title">Champions In The Boardroom Start <em>In The Ring</em></h1>
+      <p class="hero-sub">
+        Train with a Krush World Champion. Build the discipline, composure, and mental edge that separates 
+        good executives from elite ones. This is not a fitness class — it is performance training.
+      </p>
+      <div class="hero-actions">
+        <a href="#packages" class="btn btn-primary">View Programmes</a>
+        <a href="#about" class="btn btn-outline">Meet Jordann</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">49<span>W</span></div>
+          <div class="hero-stat-label">Professional Wins</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">22<span>KO</span></div>
+          <div class="hero-stat-label">By Knockout</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">5<span>×</span></div>
+          <div class="hero-stat-label">Title Defenses</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">#<span>2</span></div>
+          <div class="hero-stat-label">World Ranking (peak)</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-ring">
+        <strong>KRUSH WORLD CHAMPION</strong>
+        <small>Super Welterweight</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CREDENTIALS STRIP ─────────────────────────── -->
+  <div id="credentials">
+    <div class="container">
+      <div class="cred-strip">
+        <div class="cred-item">
+          <span class="cred-icon">🏆</span>
+          <span>Krush World Champion 2016</span>
+        </div>
+        <span class="cred-sep">·</span>
+        <div class="cred-item">
+          <span class="cred-icon">🥊</span>
+          <span>K-1 World GP Finalist</span>
+        </div>
+        <span class="cred-sep">·</span>
+        <div class="cred-item">
+          <span class="cred-icon">⭐</span>
+          <span>World #2 Ranked (peak)</span>
+        </div>
+        <span class="cred-sep">·</span>
+        <div class="cred-item">
+          <span class="cred-icon">🇳🇱</span>
+          <span>Dutch Kickboxing Style</span>
+        </div>
+        <span class="cred-sep">·</span>
+        <div class="cred-item">
+          <span class="cred-icon">🛡️</span>
+          <span>5 Successful Title Defenses</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── THE PREMISE ───────────────────────────────── -->
+  <section id="premise">
+    <div class="container">
+      <div class="premise-grid">
+        <div>
+          <blockquote class="premise-quote">
+            "Business is a <em>contact sport.</em> And you're competing without training."
+          </blockquote>
+        </div>
+        <div class="premise-body">
+          <div class="tag">The Philosophy</div>
+          <p>
+            The world's best athletes train their body and mind as a single system. 
+            They build the ability to stay sharp under fatigue, make decisions under pressure, 
+            and perform when the moment is highest. Business leaders face the same demands — 
+            without the same preparation.
+          </p>
+          <p>
+            Jordann Pikeur has spent over a decade at the highest level of professional 
+            kickboxing. What he has learned — about composure, discipline, resilience, 
+            and relentless forward momentum — is exactly what high-performing executives need.
+          </p>
+          <p>
+            This is not a hobby. It is a competitive edge.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT JORDANN ─────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left">
+          <div class="tag">The Coach</div>
+          <h2 class="section-title">Jordann Pikeur</h2>
+          <div class="divider"></div>
+          <p class="section-lead">
+            Born in Willemstad, Curaçao. Fights out of Amsterdam. 
+            World Champion. World #2 at his peak.
+          </p>
+          <div class="about-record">
+            <div class="record-cell">
+              <div class="record-num">49<span>W</span></div>
+              <div class="record-label">Pro Wins</div>
+            </div>
+            <div class="record-cell">
+              <div class="record-num">22</div>
+              <div class="record-label">By KO/TKO</div>
+            </div>
+            <div class="record-cell">
+              <div class="record-num">62</div>
+              <div class="record-label">Pro Fights</div>
+            </div>
+            <div class="record-cell">
+              <div class="record-num">10<span>+</span></div>
+              <div class="record-label">Years Pro</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-right">
+          <div class="tag">Championships & Honours</div>
+          <div class="about-titles">
+            <div class="title-card">
+              <div class="title-year">2016</div>
+              <div class="title-info">
+                <strong>Krush Super Welterweight World Champion</strong>
+                <span>Won the title by unanimous decision. Defended it five times against world-class opposition.</span>
+              </div>
+            </div>
+            <div class="title-card">
+              <div class="title-year">2015</div>
+              <div class="title-info">
+                <strong>K-1 World GP Finalist — -70kg Championship</strong>
+                <span>Reached the final of the world's most prestigious kickboxing tournament, defeating top-ranked opponents along the way.</span>
+              </div>
+            </div>
+            <div class="title-card">
+              <div class="title-year">2019–22</div>
+              <div class="title-info">
+                <strong>Combat Press World #2 Ranking</strong>
+                <span>Ranked in the global featherweight top ten for over three years, peaking at second in the world.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── THREE PILLARS ─────────────────────────────── -->
+  <section id="pillars">
+    <div class="container">
+      <div class="pillars-header">
+        <div class="tag">Why It Works</div>
+        <h2 class="section-title">Three Reasons Elite Performers Train Here</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="pillars-grid">
+
+        <div class="pillar-card">
+          <div class="pillar-num">01</div>
+          <h3 class="pillar-title">Business Is a Contact Sport</h3>
+          <p class="pillar-body">
+            The discipline, composure under pressure, and relentless forward momentum that wins world titles 
+            are the same qualities that win in the boardroom. This is performance training.
+          </p>
+          <ul class="pillar-points">
+            <li>Builds the ability to stay calm and sharp under sustained pressure</li>
+            <li>Trains decision-making when fatigued — the same situation you face in long negotiations</li>
+            <li>Develops the mental toughness to push through resistance and setbacks</li>
+            <li>Community of driven professionals who push each other</li>
+          </ul>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-num">02</div>
+          <h3 class="pillar-title">The Dutch Method Works</h3>
+          <p class="pillar-body">
+            Dutch Kickboxing is not just a fighting style — it is a system. Direct, explosive, technically precise. 
+            No wasted movement. No wasted time. The same philosophy applied to your performance.
+          </p>
+          <ul class="pillar-points">
+            <li>One of the most respected and technically refined styles in the world</li>
+            <li>Developed and proven in Amsterdam — exported to world champions everywhere</li>
+            <li>Structured methodology: every session has purpose, progression, and output</li>
+            <li>You get more from 60 minutes here than from 90 minutes anywhere else</li>
+          </ul>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-num">03</div>
+          <h3 class="pillar-title">Coached by a Proven Champion</h3>
+          <p class="pillar-body">
+            Jordann Pikeur is not a gym instructor with a certificate. He is a world champion 
+            who competed at the highest level for over a decade. He coaches from lived experience.
+          </p>
+          <ul class="pillar-points">
+            <li>Krush World Champion with 5 title defenses</li>
+            <li>K-1 World GP finalist — the pinnacle of the sport</li>
+            <li>Ranked world #2 at his peak — 49 professional wins</li>
+            <li>Coaches from lived elite experience — not a theory, a track record</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── THE DUTCH METHOD ──────────────────────────── -->
+  <section id="method">
+    <div class="container">
+      <div class="method-inner">
+        <div>
+          <div class="tag" style="color:#fff; border-color:rgba(255,255,255,0.5);">The Style</div>
+          <h2 class="method-title">Dutch Kickboxing. Built for the Modern Professional.</h2>
+          <p class="method-body">
+            Dutch Kickboxing is characterised by its directness, technical precision, and aggressive efficiency. 
+            Developed in Amsterdam, it has produced more world champions per capita than any other school of kickboxing. 
+            It demands intelligence, composure, and the ability to execute under pressure — qualities 
+            that translate directly into how you perform at work.
+          </p>
+        </div>
+        <div class="method-points">
+          <div class="method-point">
+            <strong>Direct</strong>
+            <span>No unnecessary movement. Every technique has a purpose. We apply the same principle to how we spend your time in sessions.</span>
+          </div>
+          <div class="method-point">
+            <strong>Explosive Under Control</strong>
+            <span>Power generated from technique, not aggression. The ability to generate force while staying composed is a learnable skill — in the ring and in the room.</span>
+          </div>
+          <div class="method-point">
+            <strong>Mentally Demanding</strong>
+            <span>Dutch Kickboxing is a thinking sport. You learn to stay clear-headed when your body is under stress. That skill has an obvious business application.</span>
+          </div>
+          <div class="method-point">
+            <strong>Progressive</strong>
+            <span>Structured curriculum. Clear progression. You will see and feel measurable development — in fitness, technique, and mental resilience.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PACKAGES ──────────────────────────────────── -->
+  <section id="packages">
+    <div class="container">
+      <div class="packages-header">
+        <div class="tag">Programmes</div>
+        <h2 class="section-title">Choose Your Level</h2>
+        <div class="divider"></div>
+        <p class="section-lead">
+          Three formats designed for different ambitions. All rooted in the same championship methodology. 
+          No prior experience required.
+        </p>
+      </div>
+
+      <div class="packages-grid">
+
+        <!-- TIER 1 -->
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-tier">Tier 1 · Entry</div>
+            <div class="package-name">The First Round</div>
+            <div class="package-tagline">"Step into the ring. See what you're made of."</div>
+          </div>
+          <div class="package-body">
+            <p class="package-desc">
+              A single private session with Jordann in Amsterdam. 
+              No experience necessary. This is where it starts.
+            </p>
+            <ul class="package-features">
+              <li>90-minute 1-on-1 private session with Jordann</li>
+              <li>Personal fitness and goals assessment</li>
+              <li>Introduction to Dutch Kickboxing fundamentals</li>
+              <li>Mindset debrief — what the session revealed</li>
+              <li>Session at our Amsterdam training facility</li>
+              <li>No prior experience required</li>
+            </ul>
+          </div>
+          <div class="package-footer">
+            <div class="package-ideal">Ideal for <span>Curious professionals exploring a new edge</span></div>
+            <a href="#cta" class="btn btn-outline" style="width:100%; text-align:center;">Book Your First Round</a>
+          </div>
+        </div>
+
+        <!-- TIER 2 — FEATURED -->
+        <div class="package-card featured">
+          <div class="package-featured-badge">Most Popular Programme</div>
+          <div class="package-header">
+            <div class="package-tier">Tier 2 · Core</div>
+            <div class="package-name">The Championship Programme</div>
+            <div class="package-tagline">"Champions aren't built in a day. Eight weeks changes everything."</div>
+          </div>
+          <div class="package-body">
+            <p class="package-desc">
+              An eight-week structured programme built around the same methodology 
+              Jordann used to win and defend a world title.
+            </p>
+            <ul class="package-features">
+              <li>2× 60-min sessions per week (1-on-1 or small group, max 4)</li>
+              <li>Structured curriculum: technique, conditioning, mental performance</li>
+              <li>Weekly reflection — translating lessons directly to your work week</li>
+              <li>Sessions at our Amsterdam training facility</li>
+              <li>Personal performance report at programme completion</li>
+              <li>Direct access to Jordann throughout the programme</li>
+              <li>Adapts to your schedule — early morning, lunch, or evening</li>
+            </ul>
+          </div>
+          <div class="package-footer">
+            <div class="package-ideal">Ideal for <span>Executives, founders, and senior leaders</span></div>
+            <a href="#cta" class="btn btn-primary" style="width:100%; text-align:center;">Start the Programme</a>
+          </div>
+        </div>
+
+        <!-- TIER 3 -->
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-tier">Tier 3 · Corporate</div>
+            <div class="package-name">Corporate Knockout</div>
+            <div class="package-tagline">"Build a leadership team that performs under pressure."</div>
+          </div>
+          <div class="package-body">
+            <p class="package-desc">
+              A bespoke programme or workshop for executive teams. 
+              Physical challenge, shared experience, and leadership lessons drawn directly from the sport.
+            </p>
+            <ul class="package-features">
+              <li>Custom-designed for teams of 4–12 people</li>
+              <li>Options: half-day workshop, 4-week team programme, or quarterly sessions</li>
+              <li>Framed around leadership: composure, resilience, trust, decision-making</li>
+              <li>Delivered at our Amsterdam location or at your location</li>
+              <li>Debrief session linking the physical experience to business behaviour</li>
+              <li>Post-programme team performance reflection document</li>
+            </ul>
+          </div>
+          <div class="package-footer">
+            <div class="package-ideal">Ideal for <span>HR/L&D buyers, CEOs building team culture, executive offsites</span></div>
+            <a href="#cta" class="btn btn-outline" style="width:100%; text-align:center;">Request a Proposal</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ───────────────────────────────────────── -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="tag" style="display:block; text-align:center; margin-bottom:1.25rem;">Get Started</div>
+        <h2 class="cta-title">Ready to Train Like a <em>Champion?</em></h2>
+        <p class="cta-body">
+          Book your first session, start the 8-week programme, or enquire about a corporate package. 
+          Jordann works with a small number of clients at a time — quality over quantity.
+        </p>
+        <div class="cta-actions">
+          <a href="mailto:contact@jordannpikeur.com" class="btn btn-primary">Book Now</a>
+          <a href="mailto:contact@jordannpikeur.com" class="btn btn-outline">Get in Touch</a>
+        </div>
+        <p class="cta-note">Based in Amsterdam. 1-on-1 and small group sessions. Corporate programmes available on-site.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────── -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-logo">JORDANN <span>PIKEUR</span></div>
+      <div class="footer-meta">© 2026 Jordann Pikeur · Dutch Kickboxing for Business Leaders</div>
+      <div class="footer-gym">Amsterdam, Netherlands</div>
+    </div>
+  </footer>
+
+</body>
+</html>
